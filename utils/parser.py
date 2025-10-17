@@ -35,7 +35,8 @@ class Parser:
                                         in zip(value_types, values)])
                 else:
                     raise ValueError(
-                        "Invalid value_types. Must be callable or list.")
+                        "Invalid value_types. Must be callable or list "
+                        "of callables.")
             except Exception as e:
                 raise ValueError(
                     f"Error parsing line {line_num}: {line}. {e}")

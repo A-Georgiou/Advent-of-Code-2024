@@ -10,7 +10,7 @@ parsed_input = Parser(file_path='input.txt').parse_lines(int)
 
 
 def is_safe_sequence(row, increasing=True):
-    """Check if row is safe with minor changes in specified direction."""
+    """Check if row is safe with differences in the specified direction."""
     for i in range(len(row) - 1):
         diff = (row[i + 1] - row[i]) if increasing else (
             row[i] - row[i + 1])

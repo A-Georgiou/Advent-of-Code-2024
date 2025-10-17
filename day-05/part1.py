@@ -10,7 +10,7 @@ def parse_updates(lines):
 
 
 def parse_rules(lines):
-    """Parse rules into dict mapping pages to pages that must come after."""
+    """Parse rule lines into dict mapping each page to its dependent pages."""
     rules = {}
     for line in lines:
         before, after = map(int, line.split('|'))
