@@ -2,14 +2,16 @@ import os
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'utils'))
 from parser import Parser
-from collections import deque
+
 
 def run_program(program, reg_a=0, reg_b=0, reg_c=0):
+    """Execute the program with given register values."""
     registers = {'A': reg_a, 'B': reg_b, 'C': reg_c}
     ip = 0
     output = []
     
     def get_combo_value(operand):
+        """Get the value of a combo operand."""
         if operand <= 3:
             return operand
         elif operand == 4:
@@ -24,17 +26,17 @@ def run_program(program, reg_a=0, reg_b=0, reg_c=0):
         opcode = program[ip]
         operand = program[ip + 1]
         
-        if opcode == 0: 
+        if opcode == 0:
             registers['A'] //= 2 ** get_combo_value(operand)
         elif opcode == 1:
             registers['B'] ^= operand
-        elif opcode == 2: 
+        elif opcode == 2:
             registers['B'] = get_combo_value(operand) % 8
-        elif opcode == 3: 
+        elif opcode == 3:
             if registers['A'] != 0:
                 ip = operand
                 continue
-        elif opcode == 4: 
+        elif opcode == 4:
             registers['B'] ^= registers['C']
         elif opcode == 5:
             output.append(str(get_combo_value(operand) % 8))
