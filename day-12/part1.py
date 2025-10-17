@@ -5,12 +5,13 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'utils'))
 from parser import Parser
 
 def calculate_shape(garden_plot, i, j):
+    """Calculate area and perimeter of a connected shape using BFS."""
     directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]
-    area_count, perim_count  = 0, 0
+    area_count, perim_count = 0, 0
     current_char = garden_plot[i][j]
-    char_num = ord(garden_plot[i][j]) - ord('A')
     queue = deque([(i, j)])
     visited = set()
+    
     while queue:
         y, x = queue.popleft()
 
@@ -42,4 +43,4 @@ if __name__ == "__main__":
             if garden_plot[i][j] != '.':
                 temp_count, garden_plot = calculate_shape(garden_plot, i, j)
                 count += temp_count
-    print("Result: ", count)
+    print("Result:", count)

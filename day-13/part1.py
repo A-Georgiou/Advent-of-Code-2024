@@ -39,9 +39,5 @@ def min_jump_cost(button_a, button_b, prize):
 if __name__ == "__main__":
     claw_buttons = Parser(file_path='input.txt').parse_lines(str, delimiter=': ')
     processed_input = process_input(claw_buttons)
-    cum_sum = 0
-    for i in range(len(processed_input)):
-        cum_sum += min_jump_cost(*processed_input[i])
-    print("Cumulative sum: ", cum_sum)
-
-    
+    cum_sum = sum(min_jump_cost(*config) for config in processed_input)
+    print("Cumulative sum:", cum_sum)

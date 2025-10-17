@@ -23,4 +23,4 @@ for match in matched_values:
     if match.group("dont"):
         active = False
 
-print('Summed Values', mult_sum)
+print('Summed Values:', mult_sum)
