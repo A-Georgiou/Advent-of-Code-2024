@@ -10,18 +10,22 @@ def find_start(board):
             if cell == 'S':
                 return (i, j)
 
-def print_board(board):
-    for row in board:
-        print(''.join(row))
-
 def bfs(board, start):
     directions = [[0, 1], [1, 0], [0, -1], [-1, 0]]
     start_dir = 0
     seen = {}
     queue = deque([(start, start_dir, 0)])
     min_seen = float('inf')
+    board_height = len(board)
+    board_width = len(board[0]) if board else 0
+    
     while queue:
         (y, x), direction, points = queue.popleft()
+        
+        # Bounds checking
+        if not (0 <= y < board_height and 0 <= x < board_width):
+            continue
+        
         if board[y][x] == '#':
             continue
         if (y, x, direction) in seen:
@@ -39,6 +43,5 @@ def bfs(board, start):
 if __name__ == "__main__":
     board = Parser(file_path='input.txt').parse_lines(list, flatten=True)
     start = find_start(board)
-    print(start)
-    print_board(board)
-    print(bfs(board, start))
+    print("Start position:", start)
+    print("Minimum points:", bfs(board, start))

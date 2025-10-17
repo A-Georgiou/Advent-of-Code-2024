@@ -1,15 +1,19 @@
 class Parser:
     def __init__(self, file_path):
         self.file_path = file_path
+        self._cached_content = None
 
     def _read_file(self):
-        try:
-            with open(self.file_path, 'r') as file:
-                return file.read()
-        except FileNotFoundError:
-            raise FileNotFoundError(f"File not found: {self.file_path}")
-        except Exception as e:
-            raise IOError(f"An error occurred while reading the file: {e}")
+        """Read file with caching to improve performance for repeated reads."""
+        if self._cached_content is None:
+            try:
+                with open(self.file_path, 'r') as file:
+                    self._cached_content = file.read()
+            except FileNotFoundError:
+                raise FileNotFoundError(f"File not found: {self.file_path}")
+            except Exception as e:
+                raise IOError(f"An error occurred while reading the file: {e}")
+        return self._cached_content
 
     def parse_lines(self, value_types, delimiter=None, flatten=False):
         content = self._read_file()
