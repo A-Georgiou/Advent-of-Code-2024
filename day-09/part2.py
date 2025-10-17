@@ -1,6 +1,6 @@
 import os
 import sys
-from collections import deque, defaultdict
+from collections import deque
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'utils'))
 from parser import Parser
 
@@ -22,7 +22,7 @@ def create_disk_map(input_str):
         is_file = not is_file
     return disk_map
 
-def left_push_blocks(input_str):
+def left_push_blocks(disk_map):
     for file_id in range(max(x for x in disk_map if x is not None), -1, -1):
         file_length = disk_map.count(file_id)
         gap_idx = disk_map.index(None)

@@ -13,4 +13,4 @@ pattern = re.compile(r"mul\((\d{1,3}),(\d{1,3})\)")
 matched = pattern.findall(parsed_input)
 mult_sum = sum(int(x) * int(y) for x, y in matched)
 
-print('Summed Values:',mult_sum)
+print('Summed Values:', mult_sum)

@@ -12,5 +12,5 @@ left_list, right_list = zip(*parsed_input)
 left_list = sorted(left_list)
 right_list = sorted(right_list)
 
-dist = sum(abs(l - r) for l, r in zip(left_list, right_list))
+dist = sum(abs(left - right) for left, right in zip(left_list, right_list))
 print("Distance:", dist)

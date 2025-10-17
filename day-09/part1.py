@@ -1,6 +1,5 @@
 import os
 import sys
-from collections import deque, defaultdict
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'utils'))
 from parser import Parser
 
@@ -39,11 +38,10 @@ def compute_check_sum(input_lines):
 if __name__ == "__main__":
     input_lines = list(Parser(file_path='input.txt').parse_whole_input(str).strip())
     output = []
-    for i in range(1, len(input_lines)+1, 2):
-        if i < len(input_lines):
-            output.append((int(input_lines[i-1]), int(input_lines[i])))
-        else:
-            output.append((int(input_lines[i-1]), 0))
+    for i in range(0, len(input_lines), 2):
+        count = int(input_lines[i])
+        free = int(input_lines[i + 1]) if i + 1 < len(input_lines) else 0
+        output.append((count, free))
     disk_map = create_disk_map(output)
     result = two_pointer_swap(disk_map)
     check_sum = compute_check_sum(result)

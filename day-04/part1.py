@@ -13,25 +13,25 @@ directions = [(1, 0), (0, 1), (1, 1), (-1, 1)]
 target_words = {"XMAS", "SAMX"}
 
 def get_xmas_count(i, j):
+    """Count XMAS occurrences starting from position (i, j)."""
     count = 0
     for direction in directions:
-            word = ""
-            for step in range(4): 
-                x = i + step * direction[0]
-                y = j + step * direction[1]
-                if x < 0 or y < 0 or x >= len(parsed_input) or y >= len(parsed_input[i]):
-                    break
-
-                word += parsed_input[x][y]
-
-            if word in target_words:
-                count += 1
+        word = ""
+        for step in range(4): 
+            x = i + step * direction[0]
+            y = j + step * direction[1]
+            if x < 0 or y < 0 or x >= len(parsed_input) or y >= len(parsed_input[i]):
+                break
+            word += parsed_input[x][y]
+        
+        if word in target_words:
+            count += 1
     return count
 
 xmas_count = sum(
-        get_xmas_count(i,j)
-        for i in range(len(parsed_input))
-        for j in range(len(parsed_input[i]))
-        )
+    get_xmas_count(i, j)
+    for i in range(len(parsed_input))
+    for j in range(len(parsed_input[i]))
+)
 
 print('XMAS count:', xmas_count)
